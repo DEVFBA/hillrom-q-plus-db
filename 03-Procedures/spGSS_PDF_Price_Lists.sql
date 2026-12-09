@@ -6,6 +6,15 @@ GO
 SET QUOTED_IDENTIFIER OFF
 GO
 
+/* ==================================================================================*/
+-- spGSS_PDF_Price_Lists
+/* ==================================================================================*/	
+
+PRINT 'Crea Procedure: spGSS_PDF_Price_Lists'
+IF OBJECT_ID('[dbo].[spGSS_PDF_Price_Lists]','P') IS NOT NULL
+       DROP PROCEDURE [dbo].spGSS_PDF_Price_Lists
+GO
+
 /*
 Autor:		Angel Gutierrez
 Desc:		PDF_Price_Lists | Create - Read - Upadate - Delete || 
@@ -25,6 +34,7 @@ Example:
 			EXEC spGSS_PDF_Price_Lists @pvOptionCRUD = 'R', @piMode = 3, @pvLineId = 'HELUXPRO25', @pvUser = 'ANGUTIERRE', @pvIP = '0.0.0.0', @pvIdLanguageUser = 'ANG', @pvIdCountry = 'MX';
 
 */
+
 CREATE PROCEDURE [dbo].[spGSS_PDF_Price_Lists]
 @pvOptionCRUD		Varchar(1),
 @piMode             Int				= 0, -- 0: All ; 1: Only Index ; 2: Only Items
@@ -77,6 +87,11 @@ BEGIN TRY
 	--------------------------------------------------------------------
 	--Reads Records
 	--------------------------------------------------------------------
+	IF @pvIdCountry = 'NA'
+	BEGIN
+		SET @pvIdCountry = ''
+	END
+
 	IF @pvOptionCRUD = 'R'
 	BEGIN
 		
