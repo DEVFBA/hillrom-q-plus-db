@@ -76,7 +76,7 @@ RETURN (SELECT
 				Sales_Executive				= Security_Users.[Name],
 				Sales_Executive_Email		= Security_Users.Email,
 
-				--Id_Payment_Terms			= Quotation.Id_Payment_Term, --- AEGH || Modify since Payment Terms will not be used anymore Ticket Q+CO020 (001203 IT Global)
+				Id_Payment_Term			= Quotation.Id_Payment_Term, --- AEGH || Modify since Payment Terms will not be used anymore Ticket Q+CO020 (001203 IT Global)
 				--Payment_Terms_Desc			= Cat_Payment_Terms.Short_Desc, --- AEGH || Modify since Payment Terms will not be used anymore Ticket Q+CO020 (001203 IT Global)
 
 				Creation_Date				= Quotation.Creation_Date, 
