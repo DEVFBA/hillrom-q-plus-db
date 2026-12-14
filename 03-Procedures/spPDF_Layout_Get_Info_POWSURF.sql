@@ -26,7 +26,7 @@ CREATE PROCEDURE [dbo].spPDF_Layout_Get_Info_POWSURF
 AS
 
 /*****************************************************************************/
--- QUERY 1 -  SUBCLASS = P290 ‘Overlay’
+-- QUERY 1 -  SUBCLASS = P290 ï¿½Overlayï¿½
 /*****************************************************************************/
 SELECT DISTINCT
 	KitName = 'AIRMATTRESS',
@@ -42,7 +42,7 @@ WHERE Id_ItemTemplate_Class IN ('ACCE')
 ORDER BY Id_Item;
 
 /*****************************************************************************/
--- QUERY 2 -  SUBCLASS = P290 ‘Replacement with foam base’.
+-- QUERY 2 -  SUBCLASS = P290 ï¿½Replacement with foam baseï¿½.
 /*****************************************************************************/
 SELECT DISTINCT
 	KitName = 'AIRMATTRESS',
@@ -58,7 +58,7 @@ WHERE Id_ItemTemplate_Class IN ('ACCE')
 ORDER BY Id_Item;
 
 /*****************************************************************************/
--- QUERY 3 -  SUBCLASS = P290 ‘Replacement with full air’
+-- QUERY 3 -  SUBCLASS = P290 ï¿½Replacement with full airï¿½
 /*****************************************************************************/
 SELECT DISTINCT
 	KitName = 'AIRMATTRESS',
@@ -105,4 +105,17 @@ WHERE Id_ItemTemplate_Class IN ('ACCE')
 	AND Id_Item_Class = 'ACCE'
 	AND Id_Item_SubClass IN ('POWSURFA')
 	AND Item_Model = 'P260'
+ORDER BY Id_Item
+
+/*****************************************************************************/
+-- QUERY 6 -  SUBCLASS = ProPlus Surfaces
+/*****************************************************************************/
+SELECT DISTINCT
+	Part# = Id_Item,
+	[Description] = Item_Long_Desc,
+	Price = Price
+FROM vwItems_Templates
+WHERE Id_ItemTemplate_Class IN ('ACCE')
+	AND Id_Item_Class = 'ACCE'
+	AND Id_Item_SubClass IN ('PROPLUSSUR')
 ORDER BY Id_Item

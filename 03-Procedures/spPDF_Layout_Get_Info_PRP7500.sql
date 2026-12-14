@@ -181,3 +181,22 @@ WHERE
 	Id_Item_SubClass IN ('PROGRACCES', 'MISCACCESO', 'BEDACCESOR','ICUACC') AND 
 	Id_Item_Class = 'ACCE'
 ORDER BY Id_Item
+
+/*****************************************************************************/
+-- QUERY 8 -  SUBCLASS = CONNECTIVI - Connectivity (This one should be placed at the beginning of the Configurations Section)
+/*****************************************************************************/
+SELECT DISTINCT
+	Item_SubClass,
+	Id_Item,
+	Item_Long_Desc,
+	Id_Item_Template,
+	Price,
+	Print_Character = NULL
+FROM vwItems_Templates
+WHERE 
+	Id_ItemTemplate_Class IN ('PROD', 'ACCE') AND
+	Id_Line in ('PRP7500') AND
+	Id_Item_SubClass = 'CONNECTIVI' AND 
+	Id_Item_Class = 'COMP' AND 
+	[Default] = 0
+ORDER BY Id_Item
