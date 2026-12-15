@@ -276,8 +276,9 @@ BEGIN TRY
 			Quotation_Status_Desc,
 			Id_Language_Translation, 
 			Language_Translation_Desc, 
-			--Id_Payment_Terms, --- AEGH || Modify since Payment Terms will not be used anymore Ticket Q+CO020 (001203 IT Global)
+			Id_Payment_Term, --- AEGH || Modify since Payment Terms will not be used anymore Ticket Q+CO020 (001203 IT Global) || HA037: Reenable Payment Terms (Frontend only in Brazil)
 			--Payment_Terms_Desc, --- AEGH || Modify since Payment Terms will not be used anymore Ticket Q+CO020 (001203 IT Global)
+			--Id_Payment_Term = (SELECT Q.Id_Payment_Term FROM Quotation AS Q WHERE Q.Folio = vwQuotation.Folio AND Q.[Version] = vwQuotation.[Version]), --- HA037: restore saved payment term when the Brazil quotation is reopened || Commented by refactor
 			Id_Sales_Executive,
 			Sales_Executive,
 			Creation_Date,
@@ -547,4 +548,5 @@ BEGIN CATCH
 		SELECT  Successful = @bSuccessful , MessageType = @vMessageType, Message = @vMessage, IdTransacLog = @nIdTransacLog, Folio = @piFolio, [Version] = @piVersion
 		
 END CATCH
+
 
